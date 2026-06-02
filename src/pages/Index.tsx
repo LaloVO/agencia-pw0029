@@ -12,10 +12,10 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Anabel Carranza | Asesora Inmobiliaria Profesional - Saltillo, Coahuila</title>
+        <title>Nautilus Bienes Raices | Laura Julieta Santos - Saltillo, Coahuila</title>
         <meta
           name="description"
-          content="Anabel Carranza, asesora inmobiliaria profesional en Saltillo. Compra, preventa y renta con financiamiento Infonavit, Cofinavit y Fovissste. Dreams Inmobiliaria."
+          content="Nautilus Bienes Raices, asesora inmobiliaria en Saltillo. Compra, preventa y renta con financiamiento Infonavit, Cofinavit y Fovissste."
         />
       </Helmet>
 

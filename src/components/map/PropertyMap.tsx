@@ -21,9 +21,44 @@ export interface MapProperty {
 interface PropertyMapProps {
   properties: MapProperty[];
   mapboxToken: string;
+  centerLngLat?: { lat: number; lng: number } | null;
 }
 
-const PropertyMap = ({ properties, mapboxToken }: PropertyMapProps) => {
+/**
+ * Find the geographic centroid of the densest cluster of properties.
+ * Uses a simple grid-based clustering (~5 km cells).
+ */
+function findDensestClusterCenter(properties: MapProperty[]): { lat: number; lng: number } | null {
+  if (properties.length === 0) return null;
+
+  const CELL_SIZE = 0.05; // ~5 km at equator
+  const grid: Record<string, MapProperty[]> = {};
+
+  for (const p of properties) {
+    const key = `${Math.round(p.coordinates.lat / CELL_SIZE)}_${Math.round(p.coordinates.lng / CELL_SIZE)}`;
+    if (!grid[key]) grid[key] = [];
+    grid[key].push(p);
+  }
+
+  let maxCount = 0;
+  let densestCell: MapProperty[] = [];
+
+  for (const cell of Object.values(grid)) {
+    if (cell.length > maxCount) {
+      maxCount = cell.length;
+      densestCell = cell;
+    }
+  }
+
+  if (densestCell.length === 0) return null;
+
+  const avgLat = densestCell.reduce((sum, p) => sum + p.coordinates.lat, 0) / densestCell.length;
+  const avgLng = densestCell.reduce((sum, p) => sum + p.coordinates.lng, 0) / densestCell.length;
+
+  return { lat: avgLat, lng: avgLng };
+}
+
+const PropertyMap = ({ properties, mapboxToken, centerLngLat }: PropertyMapProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markersRef = useRef<mapboxgl.Marker[]>([]);
@@ -48,22 +83,6 @@ const PropertyMap = ({ properties, mapboxToken }: PropertyMapProps) => {
     });
     mapRef.current = map;
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'bottom-right');
-
-    // Fly to user's location unless properties have already set bounds
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          if (!boundsFitRef.current) {
-            map.flyTo({
-              center: [pos.coords.longitude, pos.coords.latitude],
-              zoom: 12,
-              duration: 1200,
-            });
-          }
-        },
-        () => {} // denied or unavailable — stay at default
-      );
-    }
 
     return () => {
       map.remove();
@@ -134,6 +153,11 @@ const PropertyMap = ({ properties, mapboxToken }: PropertyMapProps) => {
           center: [properties[0].coordinates.lng, properties[0].coordinates.lat],
           zoom: 13,
         });
+      } else if (!boundsFitRef.current) {
+        // No properties with coordinates — fly to the densest cluster center
+        // (this branch won't fire since properties is already filtered, but serves
+        //  as a safe fallback; the real clustering happens below in the
+        //  initial-load effect)
       }
     };
 
@@ -143,6 +167,45 @@ const PropertyMap = ({ properties, mapboxToken }: PropertyMapProps) => {
       map.once('load', renderMarkers);
     }
   }, [properties]);
+
+  // Center on URL params coordinates when provided
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !centerLngLat) return;
+    map.flyTo({
+      center: [centerLngLat.lng, centerLngLat.lat],
+      zoom: 13,
+      duration: 1200,
+    });
+  }, [centerLngLat]);
+
+  // On initial load, if no URL center was provided AND properties haven't
+  // already set the bounds, fly to the zone with the highest concentration
+  // of the owner's properties instead of the user's geolocation.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || centerLngLat || properties.length === 0) return;
+
+    const flyToDensest = () => {
+      if (boundsFitRef.current) return; // bounds were already set by marker rendering
+      const center = findDensestClusterCenter(properties);
+      if (center) {
+        boundsFitRef.current = true;
+        map.flyTo({
+          center: [center.lng, center.lat],
+          zoom: 12,
+          duration: 1200,
+        });
+      }
+    };
+
+    if (map.loaded()) {
+      // Small delay to let the marker useEffect run first
+      setTimeout(flyToDensest, 100);
+    } else {
+      map.once('load', () => setTimeout(flyToDensest, 100));
+    }
+  }, [properties, centerLngLat]);
 
   return (
     <div className="relative w-full h-full">

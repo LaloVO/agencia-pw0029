@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import MapPage from "./pages/MapPage";
+import PropertiesPage from "./pages/PropertiesPage";
 import PropertyDetail from "./pages/PropertyDetail";
 import SolicitaInmueble from "./pages/SolicitaInmueble";
 import NotFound from "./pages/NotFound";
@@ -22,6 +23,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/mapa" element={<MapPage />} />
+            <Route path="/propiedades" element={<PropertiesPage />} />
             <Route path="/properties/:id" element={<PropertyDetail />} />
             <Route path="/solicita-inmueble" element={<SolicitaInmueble />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

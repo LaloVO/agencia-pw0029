@@ -29,7 +29,7 @@ const PropertiesSection = () => {
 
   return (
     <section ref={sectionRef} className="py-24 px-6 md:px-12 bg-background">
-      <div className="anabel-container">
+      <div className="nautilus-container">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-4">
           <div>
             <span
@@ -48,8 +48,8 @@ const PropertiesSection = () => {
             </h2>
           </div>
           <Link
-            to="/mapa"
-            className={`hidden md:inline-flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-widest text-primary hover:text-[#3D1A54] transition-colors border-b border-primary pb-1 ${
+            to="/propiedades"
+            className={`hidden md:inline-flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-widest text-primary hover:text-[#0F4A57] transition-colors border-b border-primary pb-1 ${
               isVisible ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -87,10 +87,10 @@ const PropertiesSection = () => {
                   alt={featured.nombre}
                   className="w-full h-full object-cover image-zoom absolute inset-0"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#3D1A54]/90 via-[#3D1A54]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F4A57]/90 via-[#0F4A57]/30 to-transparent" />
 
                 <div className="absolute top-4 left-4 flex gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#5B2D7B] text-white text-[9px] font-sans font-bold uppercase tracking-widest">
+                  <span className="px-3 py-1 rounded-full bg-[#1C6B7A] text-white text-[9px] font-sans font-bold uppercase tracking-widest">
                     {actionLabel(featured.id_tipo_accion)}
                   </span>
                   {featured.tipo && (
@@ -104,7 +104,7 @@ const PropertiesSection = () => {
                   <p className="font-sans text-[10px] uppercase tracking-widest text-white/55 mb-1">
                     {featured.colonia ?? 'Saltillo, Coah.'}
                   </p>
-                  <h3 className="font-sans font-black text-xl md:text-2xl text-white leading-tight mb-3 group-hover:text-[#C8A8D0] transition-colors">
+                  <h3 className="font-sans font-black text-xl md:text-2xl text-white leading-tight mb-3 group-hover:text-[#7EC8D3] transition-colors">
                     {featured.nombre}
                   </h3>
                   <div className="flex items-center justify-between flex-wrap gap-2">
@@ -140,10 +140,10 @@ const PropertiesSection = () => {
                   alt={p.nombre}
                   className="w-full h-full object-cover image-zoom absolute inset-0"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#3D1A54]/85 via-[#3D1A54]/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F4A57]/85 via-[#0F4A57]/15 to-transparent" />
 
                 <div className="absolute top-3 left-3">
-                  <span className="px-2.5 py-1 rounded-full bg-[#5B2D7B] text-white text-[8px] font-sans font-bold uppercase tracking-widest">
+                  <span className="px-2.5 py-1 rounded-full bg-[#1C6B7A] text-white text-[8px] font-sans font-bold uppercase tracking-widest">
                     {actionLabel(p.id_tipo_accion)}
                   </span>
                 </div>
@@ -152,7 +152,7 @@ const PropertiesSection = () => {
                   <p className="font-sans text-[9px] uppercase tracking-widest text-white/50 mb-0.5">
                     {p.colonia ?? 'Saltillo'}
                   </p>
-                  <h3 className="font-sans font-bold text-sm text-white truncate group-hover:text-[#C8A8D0] transition-colors">
+                  <h3 className="font-sans font-bold text-sm text-white truncate group-hover:text-[#7EC8D3] transition-colors">
                     {p.nombre}
                   </h3>
                   <span className="font-sans font-black text-sm text-white">{formatPrice(p.precio)}</span>
@@ -164,8 +164,8 @@ const PropertiesSection = () => {
 
         <div className="mt-8 md:hidden text-center">
           <Link
-            to="/mapa"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-sans font-bold text-xs uppercase tracking-widest hover:bg-[#3D1A54] transition-all"
+            to="/propiedades"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-sans font-bold text-xs uppercase tracking-widest hover:bg-[#0F4A57] transition-all"
           >
             Ver todas las propiedades
             <ArrowUpRight className="w-3.5 h-3.5" />

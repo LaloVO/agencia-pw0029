@@ -5,8 +5,8 @@ import { useSiteUser } from '@/hooks/useSiteUser';
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [location, setLocation] = useState('');
-  const [operationType, setOperationType] = useState<'comprar' | 'rentar' | 'preventa'>('comprar');
+  const [query, setQuery] = useState('');
+  const [action, setAction] = useState<'1' | '2' | '4'>('1'); // '1' = Venta, '2' = Renta, '4' = Preventa
   const [suggestions, setSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [selectedCoords, setSelectedCoords] = useState<{ lat: number; lng: number; name?: string } | null>(null);
@@ -27,12 +27,12 @@ const HeroSection = () => {
   }, []);
 
   useEffect(() => {
-    if (!location.trim() || !mapboxToken) { setSuggestions([]); return; }
-    if (selectedCoords && location === selectedCoords.name) return;
+    if (!query.trim() || !mapboxToken) { setSuggestions([]); return; }
+    if (selectedCoords && query === selectedCoords.name) return;
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(location)}.json?access_token=${mapboxToken}&limit=5&types=neighborhood,locality,place,address&country=mx`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json?access_token=${mapboxToken}&limit=5&types=neighborhood,locality,place,address&country=mx&proximity=-100.9737,25.4383`
         );
         if (res.ok) {
           const d = await res.json();
@@ -42,30 +42,28 @@ const HeroSection = () => {
       } catch (_) {}
     }, 300);
     return () => clearTimeout(timer);
-  }, [location, mapboxToken, selectedCoords]);
+  }, [query, mapboxToken, selectedCoords]);
 
   const handleSuggestionClick = (feat: any) => {
     const [lng, lat] = feat.center;
-    setLocation(feat.place_name);
+    setQuery(feat.place_name);
     setSelectedCoords({ lat, lng, name: feat.place_name });
     setSuggestions([]);
     setShowSuggestions(false);
   };
 
-  const operacionMap: Record<string, string> = { comprar: 'venta', rentar: 'renta', preventa: 'preventa' };
-
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
-    if (location) params.set('ubicacion', location);
-    params.set('operacion', operacionMap[operationType]);
+    if (query) params.set('q', query);
+    params.set('accion', action);
     if (selectedCoords) {
       params.set('lat', String(selectedCoords.lat));
       params.set('lng', String(selectedCoords.lng));
-    } else if (location.trim() && mapboxToken) {
+    } else if (query.trim() && mapboxToken) {
       try {
         const res = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(location)}.json?access_token=${mapboxToken}&limit=1&country=mx`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json?access_token=${mapboxToken}&limit=1&country=mx`
         );
         if (res.ok) {
           const d = await res.json();
@@ -77,17 +75,19 @@ const HeroSection = () => {
     navigate(`/mapa?${params.toString()}`);
   };
 
+  const ACTION_LABELS: Record<string, string> = { '1': 'Comprar', '2': 'Rentar', '4': 'Preventa' };
+
   return (
     <header className="relative w-full min-h-screen overflow-hidden flex flex-col">
-      {/* Fondo: imagen residencial + overlay morado */}
+      {/* Fondo: imagen residencial + overlay teal */}
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto=format&fit=crop"
           alt="Propiedades residenciales Saltillo"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-[#3D1A54]/88" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#3D1A54]/100 via-[#3D1A54]/35 to-[#3D1A54]/62" />
+        <div className="absolute inset-0 bg-[#0F4A57]/88" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F4A57]/100 via-[#0F4A57]/35 to-[#0F4A57]/62" />
       </div>
 
       {/* Contenido centrado */}
@@ -98,7 +98,7 @@ const HeroSection = () => {
           }`}
         >
           Tu hogar ideal,{' '}
-          <span className="text-[#C8A8D0]">con el financiamiento</span>{' '}
+          <span className="text-[#7EC8D3]">con el financiamiento</span>{' '}
           que mereces
         </h1>
 
@@ -123,78 +123,88 @@ const HeroSection = () => {
             { num: '100%', label: 'Comprometida' },
           ].map(({ num, label }) => (
             <div key={label} className="text-center">
-              <span className="font-sans font-black text-2xl md:text-3xl text-[#C8A8D0] block">{num}</span>
+              <span className="font-sans font-black text-2xl md:text-3xl text-[#7EC8D3] block">{num}</span>
               <span className="font-sans text-[9px] uppercase tracking-widest text-white/45 mt-0.5 block">{label}</span>
             </div>
           ))}
         </div>
 
-        {/* Buscador */}
-        <form
-          onSubmit={handleSearch}
+        {/* Buscador con autocompletado */}
+        <div
           className={`mt-12 w-full max-w-3xl transition-all duration-1000 delay-650 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
           }`}
+          onClick={(e) => e.stopPropagation()}
         >
+          {/* Toggle tipo de operación */}
           <div className="flex justify-center mb-4 gap-2">
-            {(['comprar', 'rentar', 'preventa'] as const).map((op) => (
+            {(['1', '2', '4'] as const).map((op) => (
               <button
                 key={op}
                 type="button"
-                onClick={() => setOperationType(op)}
-                className={`px-5 py-2 rounded-full text-[10px] font-sans font-bold uppercase tracking-widest transition-all duration-300 ${
-                  operationType === op
-                    ? 'bg-white text-[#5B2D7B] shadow-md'
-                    : 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/20'
+                onClick={() => setAction(op)}
+                className={`px-5 py-2 rounded-full text-[10px] font-sans font-bold uppercase tracking-widest transition-all duration-300 border backdrop-blur-sm ${
+                  action === op
+                    ? 'bg-white text-[#1C6B7A] shadow-md border-white font-semibold'
+                    : 'bg-white/10 text-white/70 hover:bg-white/20 border-white/20'
                 }`}
               >
-                {op === 'comprar' ? 'Comprar' : op === 'rentar' ? 'Rentar' : 'Preventa'}
+                {ACTION_LABELS[op]}
               </button>
             ))}
           </div>
 
-          <div className="flex flex-col md:flex-row gap-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl md:rounded-full p-3">
-            <div className="relative flex-1" ref={suggestionsRef}>
-              <div className="flex items-center bg-white rounded-xl md:rounded-full px-5 py-3.5 gap-3">
-                <Search className="w-4 h-4 text-[#5B2D7B]/50 shrink-0" />
-                <input
-                  type="text"
-                  value={location}
-                  onChange={(e) => { setLocation(e.target.value); setSelectedCoords(null); }}
-                  onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
-                  autoComplete="off"
-                  placeholder="Colonia, fraccionamiento o ciudad..."
-                  className="bg-transparent w-full outline-none text-[#3D1A54] placeholder-[#5B2D7B]/40 font-sans text-sm"
-                />
+          <form onSubmit={handleSearch}>
+            <div className="relative flex flex-col md:flex-row gap-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl md:rounded-full p-3">
+              <div className="relative flex-1" ref={suggestionsRef}>
+                <div className="flex items-center bg-white rounded-xl md:rounded-full px-5 py-3.5 gap-3">
+                  <Search className="w-4 h-4 text-[#1C6B7A]/50 shrink-0" />
+                  <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => { setQuery(e.target.value); setSelectedCoords(null); }}
+                    onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
+                    autoComplete="off"
+                    placeholder="Colonia, fraccionamiento o ciudad..."
+                    className="bg-transparent w-full outline-none text-[#0F4A57] placeholder-[#1C6B7A]/40 font-sans text-sm"
+                  />
+                </div>
+
+                {/* Dropdown de sugerencias */}
+                {showSuggestions && suggestions.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full mt-2 bg-white/95 backdrop-blur-lg border border-slate-200 shadow-2xl rounded-2xl overflow-hidden z-50 max-h-72 overflow-y-auto">
+                    {suggestions.map((feat) => (
+                      <button
+                        key={feat.id}
+                        type="button"
+                        onMouseDown={() => handleSuggestionClick(feat)}
+                        className="w-full px-5 py-3 text-left flex items-start gap-3 hover:bg-[#E0F5F7] transition-colors border-b border-slate-100 last:border-0"
+                      >
+                        <MapPin className="w-4 h-4 text-[#1C6B7A] mt-0.5 shrink-0" />
+                        <div>
+                          <p className="font-sans font-medium text-[#0F4A57] text-sm">{feat.text}</p>
+                          <p className="font-sans text-slate-400 text-xs mt-0.5 truncate">{feat.place_name}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-              {showSuggestions && suggestions.length > 0 && (
-                <ul className="absolute top-full left-0 right-0 mt-2 bg-white border border-[#5B2D7B]/15 rounded-xl z-50 shadow-xl overflow-hidden">
-                  {suggestions.map((feat) => (
-                    <li
-                      key={feat.id}
-                      onMouseDown={() => handleSuggestionClick(feat)}
-                      className="flex items-center gap-2 px-4 py-3 hover:bg-[#EDE0F3] cursor-pointer text-sm text-[#3D1A54] border-b border-gray-50 last:border-0"
-                    >
-                      <MapPin className="w-3 h-3 text-[#5B2D7B] shrink-0" />
-                      <span className="truncate">{feat.place_name}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+
+              <button
+                type="submit"
+                className="px-8 py-3.5 rounded-xl md:rounded-full bg-[#1C6B7A] text-white font-sans font-bold text-sm uppercase tracking-widest hover:bg-[#0F4A57] active:scale-95 transition-all duration-300 shadow-md shrink-0"
+              >
+                Buscar
+              </button>
             </div>
-            <button
-              type="submit"
-              className="px-8 py-3.5 rounded-xl md:rounded-full bg-[#5B2D7B] text-white font-sans font-bold text-sm uppercase tracking-widest hover:bg-[#3D1A54] active:scale-95 transition-all duration-300 shadow-md shrink-0"
-            >
-              Buscar
-            </button>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
 
       {/* Franja inferior */}
       <div className="relative z-10 bg-black/20 border-t border-white/10 py-4 px-6">
-        <div className="anabel-container flex flex-wrap justify-center md:justify-between items-center gap-3 text-white/40 text-[9px] uppercase tracking-widest font-sans">
+        <div className="nautilus-container flex flex-wrap justify-center md:justify-between items-center gap-3 text-white/40 text-[9px] uppercase tracking-widest font-sans">
           <span>Asesoría legal</span>
           <span className="hidden md:block text-white/15">·</span>
           <span>Evaluación de propiedades</span>

@@ -16,8 +16,8 @@ export default function SmartSearchCTA() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 px-6 md:px-12 bg-[#EDE0F3]/50 border-t border-[#C8A8D0]/30">
-      <div className="anabel-container">
+    <section ref={sectionRef} className="py-24 px-6 md:px-12 bg-[#E0F5F7]/50 border-t border-[#7EC8D3]/30">
+      <div className="nautilus-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           <div className="lg:col-span-6 space-y-6">
@@ -29,7 +29,7 @@ export default function SmartSearchCTA() {
               Búsqueda Inteligente
             </span>
             <h2
-              className={`font-sans font-black text-3xl md:text-4xl text-[#3D1A54] leading-tight transition-all duration-700 delay-100 ${
+              className={`font-sans font-black text-3xl md:text-4xl text-[#0F4A57] leading-tight transition-all duration-700 delay-100 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
@@ -65,7 +65,7 @@ export default function SmartSearchCTA() {
             <div className={`transition-all duration-700 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
               <Link
                 to="/solicita-inmueble"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#5B2D7B] text-white font-sans font-bold text-sm tracking-widest uppercase hover:bg-[#3D1A54] transition-all duration-300 shadow-md hover:scale-105"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#1C6B7A] text-white font-sans font-bold text-sm tracking-widest uppercase hover:bg-[#0F4A57] transition-all duration-300 shadow-md hover:scale-105"
               >
                 Comenzar Búsqueda
                 <ArrowRight className="w-4 h-4" />
@@ -85,16 +85,16 @@ export default function SmartSearchCTA() {
                 alt="Familia en su nuevo hogar"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#3D1A54]/20 to-transparent rounded-3xl" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F4A57]/20 to-transparent rounded-3xl" />
             </div>
 
             {/* Tarjeta flotante */}
-            <div className="absolute -bottom-4 -left-4 md:-left-8 bg-white rounded-2xl p-4 shadow-xl border border-[#C8A8D0]/20 max-w-[220px]">
+            <div className="absolute -bottom-4 -left-4 md:-left-8 bg-white rounded-2xl p-4 shadow-xl border border-[#7EC8D3]/20 max-w-[220px]">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="font-sans text-[9px] font-bold uppercase tracking-widest text-[#5B2D7B]">Proceso completado</span>
+                <span className="font-sans text-[9px] font-bold uppercase tracking-widest text-[#1C6B7A]">Proceso completado</span>
               </div>
-              <p className="font-sans text-xs text-[#3D1A54] font-medium leading-snug">
+              <p className="font-sans text-xs text-[#0F4A57] font-medium leading-snug">
                 "Encontré mi casa con crédito Infonavit en menos de 30 días."
               </p>
               <p className="font-sans text-[9px] text-muted-foreground mt-1.5">— Cliente satisfecha, Saltillo</p>
