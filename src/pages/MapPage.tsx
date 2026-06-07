@@ -161,7 +161,7 @@ const MapPage = () => {
   return (
     <>
       <Helmet>
-        <title>Explorar Propiedades | Nautilus Bienes Raices</title>
+        <title>Explorar Propiedades | Agencia</title>
         <meta name="description" content="Explora nuestro catálogo de propiedades en el mapa interactivo." />
       </Helmet>
 

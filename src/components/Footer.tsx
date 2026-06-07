@@ -10,10 +10,10 @@ const Footer = () => {
           <div className="md:col-span-5 space-y-5">
             <Link to="/" className="inline-block select-none">
               <span className="font-sans font-black text-xl tracking-[0.12em] uppercase text-white leading-tight block">
-                Nautilus Bienes Raices
+                Agencia
               </span>
               <span className="font-sans text-[10px] tracking-[0.35em] uppercase text-[#7EC8D3] mt-0.5 block">
-                Laura Julieta Santos
+                Asesor Demo
               </span>
             </Link>
             <p className="font-sans text-sm text-white/60 font-light max-w-sm leading-relaxed">
@@ -26,9 +26,9 @@ const Footer = () => {
               Contacto
             </h4>
             <div className="space-y-3 font-sans text-sm font-light text-white/75">
-              <a href="tel:000 000 0000" className="flex items-center gap-3 hover:text-white transition-colors">
+              <a href="tel:521 000 000 0000" className="flex items-center gap-3 hover:text-white transition-colors">
                 <Phone className="w-4 h-4 text-[#7EC8D3] shrink-0" />
-                <span>000 000 0000</span>
+                <span>521 000 000 0000</span>
               </a>
               <a
                 href="https://wa.me/52XXXXXXXXXX"
@@ -41,9 +41,9 @@ const Footer = () => {
                 </svg>
                 <span>WhatsApp</span>
               </a>
-              <a href="mailto:info@nautilusbienes.mx" className="flex items-center gap-3 hover:text-white transition-colors">
+              <a href="mailto:contacto@agencia.com" className="flex items-center gap-3 hover:text-white transition-colors">
                 <Mail className="w-4 h-4 text-[#7EC8D3] shrink-0" />
-                <span>info@nautilusbienes.mx</span>
+                <span>contacto@agencia.com</span>
               </a>
             </div>
           </div>
@@ -84,7 +84,7 @@ const Footer = () => {
                 <Facebook className="w-4 h-4" />
               </a>
               <a
-                href="https://www.instagram.com/laurajulietasantos/"
+                href="#"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#1C6B7A] hover:border-[#1C6B7A] transition-all duration-300 text-white"
@@ -98,7 +98,7 @@ const Footer = () => {
         </div>
 
         <div className="mt-14 pt-6 border-t border-white/10 text-[10px] text-white/35 uppercase tracking-widest flex flex-col sm:flex-row justify-between gap-4">
-          <span>© 2026 Nautilus Bienes Raices · Laura Julieta Santos · Todos los derechos reservados</span>
+          <span>© 2026 Agencia · Asesor Demo · Todos los derechos reservados</span>
           <span>Aviso de Privacidad</span>
         </div>
       </div>

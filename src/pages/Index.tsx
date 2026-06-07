@@ -5,17 +5,17 @@ import HeroSection from '@/components/home/HeroSection';
 import ServiciosStrip from '@/components/home/ServiciosStrip';
 import PropertiesSection from '@/components/home/PropertiesSection';
 import FinanciamientoSection from '@/components/home/FinanciamientoSection';
-import AnabelImmersive from '@/components/home/AnabelImmersive';
+import AgentImmersive from '@/components/home/AgentImmersive';
 import SmartSearchCTA from '@/components/home/SmartSearchCTA';
 
 const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Nautilus Bienes Raices | Laura Julieta Santos - Saltillo, Coahuila</title>
+        <title>Agencia | Asesor Demo - Saltillo, Coahuila</title>
         <meta
           name="description"
-          content="Nautilus Bienes Raices, asesora inmobiliaria en Saltillo. Compra, preventa y renta con financiamiento Infonavit, Cofinavit y Fovissste."
+          content="Agencia, asesora inmobiliaria en Saltillo. Compra, preventa y renta con financiamiento Infonavit, Cofinavit y Fovissste."
         />
       </Helmet>
 
@@ -26,7 +26,7 @@ const Index = () => {
         <ServiciosStrip />
         <PropertiesSection />
         <FinanciamientoSection />
-        <AnabelImmersive />
+        <AgentImmersive />
         <SmartSearchCTA />
       </main>
 

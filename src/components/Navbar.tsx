@@ -41,14 +41,14 @@ const Navbar = () => {
                 scrolledOrNotHome ? 'text-[#1C6B7A]' : 'text-white'
               }`}
             >
-              Nautilus Bienes Raices
+              Agencia
             </span>
             <span
               className={`font-sans font-medium text-[9px] tracking-[0.3em] uppercase leading-none mt-0.5 transition-colors duration-300 ${
                 scrolledOrNotHome ? 'text-[#7EC8D3]' : 'text-white/70'
               }`}
             >
-              Laura Julieta Santos
+              Asesor Demo
             </span>
           </div>
         </Link>
@@ -71,11 +71,11 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center">
           <a
-            href="tel:000 000 0000"
+            href="tel:5210000000000"
             className="flex items-center gap-2 px-5 py-2 rounded-full bg-[#1C6B7A] text-white hover:bg-[#0F4A57] transition-all duration-300 shadow-sm text-xs font-sans font-bold tracking-wider"
           >
             <Phone className="w-3 h-3" />
-            <span>000 000 0000</span>
+            <span>521 000 000 0000</span>
           </a>
         </div>
 
@@ -104,10 +104,10 @@ const Navbar = () => {
 
           <div className="flex flex-col items-center text-center mb-6">
             <span className="font-sans font-black text-2xl tracking-[0.12em] uppercase text-white leading-tight">
-              Nautilus Bienes Raices
+              Agencia
             </span>
             <span className="font-sans text-[11px] tracking-[0.35em] uppercase text-[#7EC8D3] mt-1">
-              Laura Julieta Santos
+              Asesor Demo
             </span>
           </div>
 
@@ -125,12 +125,12 @@ const Navbar = () => {
           </div>
 
           <a
-            href="tel:000 000 0000"
+            href="tel:5210000000000"
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-2 px-8 py-4 rounded-full bg-white text-[#1C6B7A] font-sans font-black text-sm tracking-wider mt-4 hover:bg-[#E0F5F7] transition-all"
           >
             <Phone className="w-4 h-4" />
-            <span>000 000 0000</span>
+            <span>521 000 000 0000</span>
           </a>
         </div>
       )}

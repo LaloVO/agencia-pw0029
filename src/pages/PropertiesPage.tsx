@@ -65,8 +65,8 @@ const PropertiesPage = () => {
   return (
     <>
       <Helmet>
-        <title>Propiedades | Nautilus Bienes Raices</title>
-        <meta name="description" content="Explora todas las propiedades disponibles con Nautilus Bienes Raices en Saltillo y zona metropolitana." />
+        <title>Propiedades | Agencia</title>
+        <meta name="description" content="Explora todas las propiedades disponibles con Agencia en Saltillo y zona metropolitana." />
       </Helmet>
 
       <Navbar />

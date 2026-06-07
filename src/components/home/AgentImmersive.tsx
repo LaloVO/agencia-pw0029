@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone } from 'lucide-react';
 
-const AnabelImmersive = () => {
+const AgentImmersive = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -63,7 +63,7 @@ const AnabelImmersive = () => {
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
               }`}
             >
-              Soy Laura Julieta Santos, asesora inmobiliaria con experiencia en el mercado de Saltillo y su área metropolitana. Me especializo en acompañar a familias en la compra de su primer hogar y en gestionar financiamiento hipotecario de principio a fin.
+              Soy Asesor Demo, asesora inmobiliaria con experiencia en el mercado de Saltillo y su área metropolitana. Me especializo en acompañar a familias en la compra de su primer hogar y en gestionar financiamiento hipotecario de principio a fin.
             </p>
 
             <div
@@ -95,11 +95,11 @@ const AnabelImmersive = () => {
                 Solicitar Asesoría
               </Link>
               <a
-                href="tel:000 000 0000"
+                href="tel:521 000 000 0000"
                 className="flex items-center gap-2 px-8 py-4 rounded-full border-2 border-white/30 text-white font-sans font-bold text-sm uppercase tracking-widest hover:border-white/60 transition-all duration-300"
               >
                 <Phone className="w-4 h-4" />
-                000 000 0000
+                521 000 000 0000
               </a>
             </div>
           </div>
@@ -123,7 +123,7 @@ const AnabelImmersive = () => {
             {/* Tarjeta de agencia */}
             <div className="bg-[#1C6B7A]/50 border border-[#7EC8D3]/20 rounded-2xl p-6 hover:bg-[#1C6B7A]/70 transition-all duration-300">
               <p className="font-sans text-[10px] uppercase tracking-widest text-[#7EC8D3] mb-1">Agencia</p>
-              <p className="font-sans font-black text-white text-lg">Nautilus Bienes Raices</p>
+              <p className="font-sans font-black text-white text-lg">Agencia</p>
               <p className="font-sans text-xs text-white/50 mt-1">Profesionales certificados en bienes raíces</p>
             </div>
           </div>
@@ -134,4 +134,4 @@ const AnabelImmersive = () => {
   );
 };
 
-export default AnabelImmersive;
+export default AgentImmersive;
